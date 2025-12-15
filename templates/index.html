@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emoji Translator</title>
+
+    <!-- Link CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>✨ Emoji Translator ✨</h1>
+
+    <form method="POST">
+        <input type="text" name="message" placeholder="Type something..." required>
+        <br>
+        <button type="submit">Translate</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p>💬 {{ result }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
