@@ -31,7 +31,7 @@ input {
 }
 
 button {
-    background-color: #ffb6c1;
+    background-color: #8ACE00;
     border: none;
     padding: 10px 20px;
     border-radius: 20px;
@@ -40,7 +40,7 @@ button {
 }
 
 button:hover {
-    background-color: #ff9aa2;
+    background-color: #8ACE00;
 }
 
 .result {

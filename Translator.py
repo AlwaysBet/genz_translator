@@ -1,9 +1,10 @@
 from flask import Flask, render_template, request
+import os
 
 app = Flask(__name__)
 
-# Your emoji map
-emoji_map = {
+# Your genz map
+genz_map = {
     "bet": "ok ",
     "period": "yes ",
     "slay": "awesome ",
@@ -24,7 +25,7 @@ emoji_map = {
 def translate_message(message):
     message = message.lower()
     words = message.split(" ")
-    translated_words = [emoji_map.get(word, word) for word in words]
+    translated_words = [genz_map.get(word, word) for word in words]
     return " ".join(translated_words)
 
 # Routes
@@ -37,4 +38,5 @@ def home():
     return render_template("index.html", result=result)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
